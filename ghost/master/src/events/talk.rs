@@ -24,6 +24,7 @@ use super::aitalk::render_talk;
 #[derive(Clone)]
 pub(crate) struct Talk {
   pub talk_type: Option<TalkType>,
+  pub genre: Option<Genre>,
   pub text: String,
   pub id: String,
   pub callback: Option<fn()>,
@@ -55,10 +56,16 @@ impl Talk {
   pub fn new(talk_type: Option<TalkType>, id: String, text: String, callback: Option<fn()>) -> Self {
     Self {
       talk_type,
+      genre: None,
       text,
       id,
       callback,
     }
+  }
+
+  pub fn with_genre(mut self, genre: Genre) -> Self {
+    self.genre = Some(genre);
+    self
   }
 
   pub fn all_talks() -> Option<Vec<Talk>> {
@@ -117,6 +124,32 @@ impl TalkType {
     Self::iter().collect()
   }
 }
+
+/// トークの読みどころ。ジャンルの区分は .claude/dev/ghost_talk_survey.md による
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub(crate) enum Genre {
+  /// 親密: 関係の中の会話。ユーザとの関係そのものが読みどころ
+  Intimate,
+  /// 日常: 雑談、ハイネの癖や失敗
+  Daily,
+  /// 世界観: 霊、館、街など作中世界の事物
+  World,
+  /// 知識: 現実のオカルトや死の蘊蓄
+  Knowledge,
+  /// 耽美残酷: 不穏さや幻想
+  Dark,
+}
+
+/// 居間（通常）でのジャンルの出現比率。
+/// 先にこの比率でジャンルを選び、そのジャンルの中で通常のくじを引く。
+/// 解禁前などでトークが1本もないジャンルは除いて按分する。
+pub(crate) const LIVING_ROOM_GENRE_RATIO: [(Genre, u32); 5] = [
+  (Genre::Intimate, 38),
+  (Genre::Daily, 27),
+  (Genre::World, 16),
+  (Genre::Knowledge, 16),
+  (Genre::Dark, 3),
+];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum TalkingPlace {
@@ -185,6 +218,14 @@ impl TalkingPlace {
       }
       Self::GuestRoom => 4,
       Self::Kitchen => 10,
+    }
+  }
+
+  /// ランダムトークをジャンルの比率で選ぶ場所なら、その比率を返す
+  pub fn genre_ratio(&self) -> Option<&'static [(Genre, u32)]> {
+    match self {
+      Self::LivingRoom(false) => Some(&LIVING_ROOM_GENRE_RATIO),
+      _ => None,
     }
   }
 
@@ -436,6 +477,79 @@ pub(crate) fn on_talk_branch(req: &Request) -> Result<Response, ShioriError> {
     }
   };
   new_response_with_value_with_translate(next.render(), TranslateOption::with_shadow_completion())
+}
+
+/// 比率の中から、トークが1本以上あるジャンルだけを残して1つ選ぶ
+fn pick_genre(talks: &[Talk], ratio: &[(Genre, u32)], rng: &mut impl Rng) -> Option<Genre> {
+  let candidates: Vec<(Genre, u32)> = ratio
+    .iter()
+    .copied()
+    .filter(|(g, w)| *w > 0 && talks.iter().any(|t| t.genre == Some(*g)))
+    .collect();
+  let dist = rand::distributions::WeightedIndex::new(candidates.iter().map(|(_, w)| *w)).ok()?;
+  Some(candidates[dist.sample(rng)].0)
+}
+
+/// 先に比率でジャンルを選び、そのジャンルのトークの中で通常のくじ（choose_one）を引く。
+/// 未出現の補正はジャンルの中だけで働く。返り値は talks 内の添字。
+pub(crate) fn choose_one_by_genre(talks: &[Talk], ratio: &[(Genre, u32)], update_weight: bool) -> Option<usize> {
+  let Some(genre) = pick_genre(talks, ratio, &mut rand::thread_rng()) else {
+    // どのジャンルにも当てはまらない場合は従来どおり全体から引く
+    return choose_one(talks, update_weight);
+  };
+  let indices: Vec<usize> = (0..talks.len())
+    .filter(|i| talks[*i].genre == Some(genre))
+    .collect();
+  let group: Vec<Talk> = indices.iter().map(|i| talks[*i].clone()).collect();
+  choose_one(&group, update_weight).map(|i| indices[i])
+}
+
+#[cfg(test)]
+mod genre_ratio_tests {
+  use super::*;
+
+  fn talk(id: &str, genre: Genre) -> Talk {
+    Talk::new(None, id.to_string(), String::new(), None).with_genre(genre)
+  }
+
+  #[test]
+  fn pick_genre_follows_ratio_and_skips_empty_genres() {
+    // 世界観は比率にあるがトークがない → 選ばれない
+    let talks = vec![
+      talk("a", Genre::Intimate),
+      talk("b", Genre::Daily),
+      talk("c", Genre::Daily),
+      talk("d", Genre::Daily),
+    ];
+    let ratio = [(Genre::Intimate, 3), (Genre::Daily, 1), (Genre::World, 5)];
+    let mut rng = rand::rngs::StdRng::seed_from_u64(1);
+    let mut intimate = 0;
+    let n = 4000;
+    for _ in 0..n {
+      match pick_genre(&talks, &ratio, &mut rng) {
+        Some(Genre::Intimate) => intimate += 1,
+        Some(Genre::Daily) => {}
+        other => panic!("unexpected: {:?}", other),
+      }
+    }
+    // 本数は親密1・日常3だが、比率どおり親密が約3/4になる
+    let share = intimate as f64 / n as f64;
+    assert!((0.70..0.80).contains(&share), "share = {}", share);
+  }
+
+  #[test]
+  fn pick_genre_returns_none_without_matching_talks() {
+    let talks = vec![Talk::new(None, "x".to_string(), String::new(), None)];
+    let mut rng = rand::rngs::StdRng::seed_from_u64(1);
+    assert_eq!(pick_genre(&talks, &LIVING_ROOM_GENRE_RATIO, &mut rng), None);
+  }
+
+  #[test]
+  fn living_room_genre_ratio_sums_to_100() {
+    // 比率を%として読めるよう、総和を100に保つ
+    let sum: u32 = LIVING_ROOM_GENRE_RATIO.iter().map(|(_, w)| *w).sum();
+    assert_eq!(sum, 100);
+  }
 }
 
 #[cfg(test)]

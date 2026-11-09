@@ -9,7 +9,7 @@ use std::collections::HashMap;
 
 use crate::system::variables::{get_read, GHOST_UP_TIME, GUEST_ROOM_NIGHT_TABLE};
 
-use crate::events::talk::{Talk, TalkType};
+use crate::events::talk::{Genre, Talk, TalkType};
 
 use super::{DerivaliveTalk, TalkingPlace};
 
@@ -60,6 +60,7 @@ fn is_winter() -> bool {
 
 struct RandomTalk {
   id: String,
+  genre: Genre,
   text: String,
   required_condition: Option<fn() -> bool>,
   callback: Option<fn()>,
@@ -70,6 +71,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::AboutMe => vec![
       RandomTalk {
         id: "別れの悲しみ".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111110「別れがこんなに悲しいなら、\\n\
           最初から出会わなければよかった」\\n\
@@ -86,6 +88,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは人目を気にして外出を避けている
       RandomTalk {
         id: "姿は変えられない".to_string(),
+        genre: Genre::World,
         text: "\
           h1111306霊は不定形だけれど、\\n\
           自由に形を変えられるわけではないわ。\\n\
@@ -103,6 +106,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは服装には無頓着
       RandomTalk {
         id: "服装へのこだわり".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111203服装にはどちらかというと無頓着なの。\\n\
           h1112305一度決めた「いつもの」を守り続けるだけ。\\n\
@@ -117,6 +121,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは恋愛とは無縁の人生だった
       RandomTalk {
         id: "恋愛観".to_string(),
+        genre: Genre::World,
         text: "\
           h1111205幽霊は生前の想い……好みや恨みに執着するの。\\n\
           h1111210想い人がいればその人に、\\n\
@@ -137,6 +142,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは霊たちに慕われている
       RandomTalk {
         id: "霊力の多寡".to_string(),
+        genre: Genre::World,
         text: "\
           h1111204霊力の多寡は年月や才能、\\n\
           特別な契約の有無などで変わるけれど、\\n\
@@ -157,6 +163,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - この街には霊が集まりやすい
       RandomTalk {
         id: "カンテルベリオという土壌".to_string(),
+        genre: Genre::World,
         text: "\
           h1111203カンテルベリオには、霊……正確には、\\n\
           死の意識が集まりやすい土壌があるの。\\n\
@@ -172,6 +179,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ここはハイネの生家
       RandomTalk {
         id: "生家の広さ".to_string(),
+        genre: Genre::World,
         text: "\
           h1111210ここは私の生家なの。実際は別荘なのだけど。\\n\
           h1111206知っての通り、\\n従者がいなければ掃除が行き届かないほど広いの。\\n\
@@ -186,6 +194,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは生家からあまり離れられない
       RandomTalk {
         id: "フィクションの価値".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111210良質なフィクションは現実を忘れさせてくれる。\\n\
           h1111205どこにでもついて回るはずの\\n\
@@ -202,6 +211,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - いとこは帰っていない
       RandomTalk {
         id: "生活と人間との折り合い".to_string(),
+        genre: Genre::World,
         text: "\
           h1111206この家は、今は私の家の子孫が管理しているの。\\n\
           厳密には、いとこの子孫がね。\\n\
@@ -216,6 +226,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - 社交の場でも本を読んでいた
       RandomTalk {
         id: "生前の社交性".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111210生前は、社交的とは言えなかったわ。\\n\
           h1111205親戚の集まりや家庭教師との勉強会で\\n\
@@ -232,6 +243,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // ハイネはインターネットにあえて触れていない
       RandomTalk {
         id: "スマホとインターネット".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111205近頃の携帯電話というのは随分便利なのね。\\n\
           写真はもはや当然で、\\nインターネットすら常に使えるなんて。\\n\\n[half]\
@@ -248,6 +260,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // 毎朝窓を開ける儀式的な習慣
       RandomTalk {
         id: "早起きの窓".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111210毎朝、日の出の頃に窓を開けるの。\\n\\n[half]\
           h1111206本来そんな必要はないのよ。\\n\
@@ -263,6 +276,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "記憶の整理".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111206今の姿になってから、生前の記憶を\\n\
           整理する時間がたくさんあったの。\\n\
@@ -280,6 +294,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "科学への興味".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111210生きていた頃、科学に夢中だったわ。\\n\
           h1111206物質の構造、宇宙の謎、生命の起源。\\n\
@@ -314,6 +329,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // },
       RandomTalk {
         id: "刺繍のハンカチ".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111105\\1ハイネが書く手を止め、ペンを置いた。\\n\
           指先にインクが付いているのに気づいたようだ。\\n\\n[half]\
@@ -331,6 +347,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは虫が苦手（幼少時に極彩色の毛虫に刺された）
       RandomTalk {
         id: "虫が苦手".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111206私、虫が苦手なの。\\n\
           とりわけ、毛虫はいけないわ。\\n\\n[half]\
@@ -346,6 +363,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::WithYou => vec![
       RandomTalk {
         id: "食事中の読書".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111206……。\\n\
           \\1ハイネは器用に菓子を切り分け、口に運びながら、\\n\
@@ -363,6 +381,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "舌やけど".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1113105……。\\n\
           \\1本を読みながら、\\n\
@@ -377,6 +396,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "リップクリーム".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111201あら、それは何？\\n\
           h1111101リップクリーム……h1111104唇の保湿をするのね。\\n\\n[half]\
@@ -394,6 +414,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ピアス".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111201あなたはいつもピアスをしているのね。\\n\
           h1111206昔、母が穴を開けるのを見たことがあるけれど、\\n\
@@ -408,6 +429,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "くしゃみ".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1000000……っくしゅん！\\n\\n[half]\
           ……h1112105ごめんなさい、ホコリか何かが……。\\n\
@@ -427,6 +449,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは現代の知識を持っている
       RandomTalk {
         id: "写真には写らない".to_string(),
+        genre: Genre::World,
         text: "\
           h1111210今は手軽に写真が撮れていいわね。\\n\
           h1111205印象的な光景を、いつでも手元に残しておける。\\n\\n[half]\
@@ -445,6 +468,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - この街では霊が活発になる
       RandomTalk {
         id: "霧の力".to_string(),
+        genre: Genre::World,
         text: "\
           h1111206霧が、濃いでしょう。\\n\
           ただの霧ではないの。乾いた霧よ。\\n\
@@ -463,6 +487,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは個性的なファッションを重んじる
       RandomTalk {
         id: "あなたのゴスファッション".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111201あなたのその装い……\\n\
           ゴス・ファッション、と言うのよね。\\n\
@@ -482,6 +507,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネは生前家政婦を雇っていた
       RandomTalk {
         id: "生前の食事事情".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111204あなたは\\_a[AnchorTalk,LikeTheGranma,なんだかおばあちゃんみたい]ちゃんと食べているかしら？\\_a\\n\
           h1111210そう。いいことね。\\n\
@@ -500,6 +526,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       // - ハイネの生きていた時代には肖像画は珍しかった
       RandomTalk {
         id: "スケッチ".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111205……h1111201あら、絵を描いているの？見せて。\\n\
           h1111305へえ、上手なのね。h1111202……これは、私？\\n\
@@ -516,6 +543,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "振り子時計の調整".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1000000\\1ハイネが振り子時計の前に立っている。\\n\
           ガラスの蓋を開けて、振り子に触れた。\\n\\n[half]\
@@ -532,6 +560,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "匂い".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111105\\1玄関で、濡れた上着を脱いでいると、\\n\
           h1111204……雨の匂い。\\n\
@@ -547,6 +576,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "袖のほつれ".to_string(),
+        genre: Genre::Daily,
         text: "\
           h1111106\\1ハイネの袖口から、糸がほつれて垂れている。\\n\\n[half]\
           \\1『そこ、糸が出てるよ』\\n\
@@ -562,6 +592,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "携帯電話を使わない".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111204あなた、携帯電話をあまり使わないわよね。\\n\
           h1113106以前言っていたでしょう？\\n\
@@ -579,6 +610,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "生きた字".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111105\\1ペンを走らせていると、\\n\
           ハイネが手元をのぞき込んだ。\\n\
@@ -593,6 +625,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "白くない息".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111206\\1寒い日だった。吐く息が、白く立つ。\\n\\n[half]\
           \\1向かいのハイネの口元からは、\\n\
@@ -609,6 +642,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "夜の灯り".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111106\\1日が暮れて、手元が暗くなってきた。\\n\
           かまわず描き続けていると、\\n\
@@ -628,6 +662,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::Lore => vec![
       RandomTalk {
         id: "冥界の渡し賃".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206古代ギリシャでは、\\n\
           死者に銅貨を持たせて葬っていたの。\\n\
@@ -646,6 +681,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死体のうめき声".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205死体は、うめき声を上げることがあるのよ。\\n\
           h1111206……といっても、\\n\
@@ -663,6 +699,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "屍蝋".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205屍蝋、って聞いたことあるかしら？\\n\
           h1111210死体の脂肪分が蝋状に変質した状態のこと。\\n\
@@ -686,6 +723,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死後の温かさ".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205死後数日経ったはずの身体が、まだ温かい。\\n\
           h1111210それは、\\n\
@@ -704,6 +742,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "生長する死体".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205掘り起こした死体の髪や爪が伸びていた！\\n\
           h1111210土葬が一般的だった時代、たびたびあった話。\\n\
@@ -716,6 +755,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "土葬の空洞".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206土葬の場合、地中の遺体が朽ちた後には\\n\
           空洞ができるわ。\\n\
@@ -730,6 +770,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "永遠の夢".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1113105恒久の平和、不死の身体、永劫の繁栄……。\\n\
           h1113204永遠を夢見た人物の多くは失敗していて、\\n\
@@ -744,6 +785,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "生体電気".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206カエルの足に電流を流す実験。\\n\
           生体電気の発見に繋がったといわれる\\n\
@@ -756,6 +798,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死者の埋葬".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206古代ギリシャにおける刑死の際、\\n\
           毒薬に阿片を混ぜたものを飲ませていたの。\\n\
@@ -772,6 +815,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "黒死病".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111210黒死病が蔓延していたとき、\\n\
           問題になっていたのがいわゆる「早すぎた埋葬」。\\n\
@@ -790,6 +834,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "鏡を覆う".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206死者が出た家では、\
           鏡を布で覆う風習があるのよ。\\n\
@@ -807,6 +852,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "人魂の正体".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205墓場でふわりと浮かぶ青白い光。\\n\
           人魂として恐れられてきたけれど、\\n\
@@ -821,6 +867,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "満月と狂気".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206「狂人」を意味する言葉の多くは、\\n\
           月に由来しているの。\\n\
@@ -837,6 +884,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死者の名前".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111205死者の名前をみだりに呼んではいけない、\\n\
           という禁忌は世界中にあるわ。\\n\
@@ -853,6 +901,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "鐘の音".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206かつて死にゆく人のために鐘を鳴らす、\\n\
           という慣わしがあったのよ。\\n\
@@ -870,6 +919,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "動物磁気".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206催眠術の元になった\\n\
           「動物磁気」という概念があるの。\\n\
@@ -886,6 +936,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "髪の装身具".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206死者の髪で装身具を作る風習があったのよ。\\n\
           h1111210ブレスレット、ロケット、指輪。\\n\
@@ -901,6 +952,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "デスマスク".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206デスマスク、って知っているかしら。\\n\
           h1111210亡くなったばかりの人の顔に、\\n\
@@ -919,6 +971,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "蜂に告げる".to_string(),
+        genre: Genre::Knowledge,
         text: "\
           h1111206蜂の巣箱に黒い布が掛かっていたら、\\n\
           その家で誰かが死んだという印よ。\\n\
@@ -941,6 +994,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::Servant => vec![
       RandomTalk {
         id: "霊力と可視性".to_string(),
+        genre: Genre::World,
         text: "\
           h1111206\\1ポットがひとりでに浮き、\\n\
           空になっていたカップに飲み物が注がれる。\\n\
@@ -959,6 +1013,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "低級霊との契約".to_string(),
+        genre: Genre::World,
         text: "\
           h1111206\\1ポットがひとりでに浮き、\\n\
           空になっていたカップに飲み物が注がれる。\\n\
@@ -977,6 +1032,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "あなたの価値".to_string(),
+        genre: Genre::Intimate,
         text: "\
           h1111101何をすればいいか？\\n\
           h1111204何も。難しいことは、何も要らないのよ。\\n\
@@ -990,6 +1046,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "従者の記憶".to_string(),
+        genre: Genre::World,
         text: "\
           h1111206\\1見えない手が本の頁をめくっている。\\n\
           ペンが踊り、文字が書き込まれていく。\\n\
@@ -1011,6 +1068,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::Past => vec![
       RandomTalk {
         id: "人ひとり".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110人ひとり、殺せるとしたら誰にする？\\n\
           という他愛ない問い。\\n\
@@ -1022,6 +1080,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死体損壊".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110「死体の損壊は死者への冒涜だ」\\n\
           という言説があるわね。\\n\
@@ -1036,6 +1095,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "惨めな人生".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105みじめな人生の上に正気でいるには、\\n日々は長すぎたの。\
           "
@@ -1045,6 +1105,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "行き場のない苦しみ".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1112102誰が悪い？いいえ、誰も悪くない。\\n\
           打ち明けたところで、\\n\
@@ -1060,6 +1121,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死の瞬間".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105死ぬ瞬間、後悔はなかった。\\n\\n[half]\
           もう一度同じ人生を生きることができたとしても、\\n\
@@ -1073,6 +1135,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "助けは遂げられず".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105助けようとしてくれた人は沢山いたけれど、\\n\
           h1111110それが遂げられることはついぞなかったわ。\
@@ -1083,6 +1146,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死なない理由".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110生きていて良かったと思えることは\\n\
           数えきれないほどあったわ。\\n\
@@ -1094,6 +1158,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ふつうになりたかった".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1112110ふつうになりたかった。\\n\
           ……h1112105でも、ふつうだったら、\\n\
@@ -1110,6 +1175,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "人と本".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105昔から、人と本の違いがわからなかったの。\\n\
           h1111105無論、区別がつかないという意味ではなくて。\\n\
@@ -1121,6 +1187,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "今度こそ無へ".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105死にぞこなったものだから、\\n\
           次の手段を求めている。\\n\
@@ -1132,6 +1199,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "魂は消える".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110未練もなく、しかし現世に留まっている魂。\\n\
           h1111105あるべきでないものはやがて消滅する。\\n\
@@ -1145,6 +1213,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "人生の無意味".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111210人生に意味などあってはならない。\\n\
           h1111204だって、そうでなければ。\\n\
@@ -1158,6 +1227,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::Abstract => vec![
       RandomTalk {
         id: "今ここに立っていること".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111310過去は記憶の中にしかない。\\n\
           h1111305未来は想像の中にしかない。\\n\
@@ -1172,6 +1242,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "感動と倦み".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105ある本を最初に読んだときの感動と、\\n\
           何度も読み返して全て見知ったゆえの倦み。\\n\
@@ -1188,6 +1259,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "納得のための因果".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110因果が巡ってきた。\\n\
           過去が現在を刈り取りに来た。\\n\
@@ -1201,6 +1273,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "怖いものを見るということ".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111102怖いものだからこそ、見つめなければ戦えない。\\n\
           ……h1111105そんなもの、戦える人のためだけの論理だわ。\
@@ -1211,6 +1284,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "停滞を終わらせるために".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105危険と隣り合わせだからこそ、世界は美しいの。\\n\
           身を損なう心配がなくなっては、\\n\
@@ -1225,6 +1299,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "停滞の破壊".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105人生に変化は付きもの\\n\
           ……けれどh1111110停滞はそれ以上。\\n\
@@ -1242,6 +1317,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "極限の変化としての死".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105死の瞬間の、極限に振れた変化。\\n\
           命が命でなくなり、身体が陳腐な肉の塊になる、\\n\
@@ -1254,6 +1330,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "死の向こう側".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1112110どうか、死の向こう側がありませんように。\
           "
@@ -1263,6 +1340,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "沈んでいく".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105沈んでいく。\\n\
           手がどうしても動かなくて、\\n\
@@ -1280,6 +1358,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "人を解体したい".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110人を解体したいと、思うことがあるの。\\n\
           何が人を人たらしめているのか、\\n\
@@ -1294,6 +1373,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "わがままな祈り".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110がんばっているってこと、\\n\
           理解できなくても見ていてほしかったの。\\n\
@@ -1305,6 +1385,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "生者にとっての慰め".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110枯れ木に水をあげましょう。\\n\
           もはや花は見れずとも、それが慰めとなるのなら。\\n\\n[half]\
@@ -1318,6 +1399,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "不可逆な崩壊".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110燃え殻がひとりでに崩れるように、\\n\
           心が静かに割れて戻らなくなった。\\n\
@@ -1329,6 +1411,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "中途半端な助け".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110中途半端な助けは何もしないより残酷だわ。\\n\
           h1111105希望を持たせておいて、それを奪うのだもの。\
@@ -1339,6 +1422,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "レンズの歪み".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105観察と模倣を続ければ、\\n\
           完全に近づけると思っていた。\\n\
@@ -1353,6 +1437,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "先の見えない苦しみ".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105一寸先は暗く、扉は閉ざされている。\\n\
           不明な道のりを諸手で探るよりも、\\n\
@@ -1365,6 +1450,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "唯一の視点".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111106わたしたちは、自我という色眼鏡を通してしか\\n\
           世界を観測できない。\\n\
@@ -1379,6 +1465,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "一つの個としての限界".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111103世界が複雑で曖昧すぎるから、\\n\
           わたしたちは認識したものを\\n\
@@ -1394,6 +1481,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "自己同一性の仮定".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111105環境と経験の総体こそが、\\n\
           自己であるような気がするの。\\n\
@@ -1409,6 +1497,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "自分の理解者は自分だけ".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110「なぜみんな私をわかってくれないの？」\\n\
           と誰もが思う。\\n\
@@ -1423,6 +1512,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "得ることは失うこと".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111110ひとつ得るとき、ひとつ失う。\\n\
           h1111106わたしは今日、なにを失った？\\n\
@@ -1434,6 +1524,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "中庸".to_string(),
+        genre: Genre::Dark,
         text: "\
           h1111206盲目的にすべてを行うことも、\\n\
           全く行わないことも正解ではない。\\n\
@@ -1449,6 +1540,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
     TalkType::GuestRoom => vec![
       RandomTalk {
         id: "部屋の外の音".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}](───────────………)\\n\\n[half]\
@@ -1467,6 +1559,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ティーセットを持ってきてもらった".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\0\\b[{}](コンコン)\\n\\n[half]\
@@ -1485,6 +1578,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "お茶を飲む".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]運んでもらったお茶を飲む。\\n\
@@ -1500,6 +1594,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "注いだお茶を飲む".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]注ぎ足したお茶を飲む。\\n\
@@ -1515,6 +1610,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "最後のお茶を飲む".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]三杯目を飲みきる。\\n\
@@ -1530,6 +1626,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ポットからお茶を注ぐ".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]空になったカップを持て余す。\\n\\n[half]\
@@ -1552,6 +1649,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ポットのお茶を注ぎきる".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]二杯目も飲みきってしまった。\\n\\n[half]\
@@ -1575,6 +1673,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "ベッドの寝心地".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]……掛け布団を頭まで被ると、ほっとする。\\n\
@@ -1591,6 +1690,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
       },
       RandomTalk {
         id: "服にしわが寄る".to_string(),
+        genre: Genre::Daily,
         text: format!(
           "\
             \\1\\b[{}]……服にしわが寄らないだろうかと、ふと思った。\\n\
@@ -1613,12 +1713,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
         continue;
       }
     }
-    talks.push(Talk::new(
-      Some(talk_type),
-      st.id,
-      st.text.to_string(),
-      st.callback,
-    ));
+    talks.push(Talk::new(Some(talk_type), st.id, st.text.to_string(), st.callback).with_genre(st.genre));
   }
   Some(talks)
 }

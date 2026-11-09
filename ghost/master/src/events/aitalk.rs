@@ -1,7 +1,7 @@
 use crate::events::randomtalk::RANDOMTALK_COMMENTS_LIVING_ROOM;
 use crate::events::talk::anchor::anchor_talks;
 use crate::events::talk::randomtalk::random_talks;
-use crate::events::talk::{register_talk_collection, TalkType, TalkingPlace};
+use crate::events::talk::{choose_one_by_genre, register_talk_collection, TalkType, TalkingPlace};
 use crate::events::{
   first_boot::{FIRST_BOOT_MARKER, FIRST_RANDOMTALKS},
   randomtalk::RANDOMTALK_COMMENTS_LIBRARY_INACTIVE,
@@ -44,7 +44,11 @@ pub(crate) fn on_ai_talk(_req: &Request) -> Result<Response, ShioriError> {
   };
   let talks = talk_lists.flatten().flatten().collect::<Vec<_>>();
   let len_after_flatten = talks.len();
-  let index = if let Some(v) = choose_one(&talks, if_consume_talk_bias) {
+  let chosen = match get_read(&TALKING_PLACE).genre_ratio() {
+    Some(ratio) => choose_one_by_genre(&talks, ratio, if_consume_talk_bias),
+    None => choose_one(&talks, if_consume_talk_bias),
+  };
+  let index = if let Some(v) = chosen {
     v
   } else {
     let mut res = new_response_nocontent();
