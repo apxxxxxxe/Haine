@@ -8,15 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 創作設定 `.claude/lore/`
 - `haine_about.md` — 世界観・人物・関係性の総合資料（人物設定／既存の設定の SSOT）
-- `haine_derived.md` — 現行トークを下から読み直した人物像の観測＋停滞を破壊で抜ける実験場（canon ではない。書き戻し候補の置き場）
 - `mansion_layout.md` — 館の部屋・設備・小道具の一覧
 - `canterberio_layout.md` — 街カンテルベリオの区画・施設・地形の一覧（mansion_layout の街版。物理・地理の台帳）
 - `situations.md` — 場面別のハイネの振る舞い
-- `talk_audit_progress.md` — トーク監査の進捗
 
 ### 開発 `.claude/dev/`
 - `architecture.md` — プロジェクト構造・イベント系・ビルド工程・テスト方針
-- `mouse_interaction.md` — マウス反応の実装詳細（ランダム選択＋連続タッチ回数）
 
 ### トーク指針
 - 旧 `talk-guide` スキルは 2026-07-02 に**意図的に廃止**（品質向上に寄与しない制約の増築で汚染されたため。同じ増築を繰り返さない）。
