@@ -107,10 +107,10 @@ pub(crate) fn on_menu_exec(_req: &Request) -> Response {
           \\![*]\\q[移動する(現在地: {}),OnChangeRooms]\\n\
           \\![*]\\q[トーク統計,OnCheckTalkCollection]\\n\
           \\![*]\\q[回想,OnStoryHistoryMenu]\
-          \\_l[0,@2.5em]\
+          \\_l[0,@1.75em]\
           \\![*]\\q[手紙を書く,OnWebClapOpen]\
           {}\
-          \\_l[0,@2.5em]\
+          \\_l[0,@1.75em]\
           {}\
           {}\
           \\1{}\
