@@ -2,9 +2,6 @@ use crate::get_write;
 use crate::system::response::{night_table_bind_script, teaset_bind_script};
 use crate::system::variables::{night_table, update_night_table, NightTable, PotStatus, TeasetStatus};
 use crate::system::windows::get_local_time;
-use crate::LAST_SELFTALK_PHRASE;
-use rand::seq::SliceRandom;
-use rand::thread_rng;
 use std::collections::HashMap;
 
 use crate::system::variables::{get_read, GHOST_UP_TIME, GUEST_ROOM_NIGHT_TABLE};
@@ -151,10 +148,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
           h1111310私のように生家に根付いた霊は言わずもがな。\\n\
           h1111205……まあ、強いからといって\\n\
           良いことばかりでもないわ。\\n\
-          h1111203霊にも社会がある。h1111205\\_a[AnchorTalk,NoblesseOblige,義務ってどんなこと？]上位者の義務\\_aというものも。\\n\\n[half]\
-          h1111210長く、強くあるほど、\\n\
-          消えていく者を見送る数も増える。\\n\
-          ……h1111205いちいち悼んでいては、もたないわ。\
+          h1111203霊にも社会がある。h1111205\\_a[AnchorTalk,NoblesseOblige,義務ってどんなこと？]上位者の義務\\_aというものも。\
           "
         .to_string(),
         required_condition: None,
@@ -454,11 +448,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
           h1111210今は手軽に写真が撮れていいわね。\\n\
           h1111205印象的な光景を、いつでも手元に残しておける。\\n\\n[half]\
           ……h1111201あら、私？h1121210光栄だけれど、\\n\
-          残念ながら写真には写らないわ。\\n\
-          h1113206その点では、\\n\
-          彼らのほうが望みがあるというのだから不思議ね。\\n\
-          h1113210見たことあるでしょう？写真の背後に白い影……。\\n\
-          h1113306どういうわけか、低級霊はたまに写るのよ。\
+          残念ながら写真には写らないわ。\
           "
         .to_string(),
         required_condition: None,
@@ -559,22 +549,6 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
         callback: None,
       },
       RandomTalk {
-        id: "匂い".to_string(),
-        genre: Genre::Intimate,
-        text: "\
-          h1111105\\1玄関で、濡れた上着を脱いでいると、\\n\
-          h1111204……雨の匂い。\\n\
-          h1111205土と、少し湿った石の。\\n\\n[half]\
-          \\1ハイネが、わずかにこちらへ身を寄せた。\\n\\n[half]\
-          h1111206濡れた石の匂いは、好きよ。\\n\
-          h1111205雨の日は、よく窓を開けさせるの。\\n\
-          h1111210……今日は、その必要もなさそうね。\
-          "
-        .to_string(),
-        required_condition: Some(|| *get_read(&GHOST_UP_TIME) < 60 * 15), // 起動から15分以内限定のトーク
-        callback: None,
-      },
-      RandomTalk {
         id: "袖のほつれ".to_string(),
         genre: Genre::Daily,
         text: "\
@@ -633,8 +607,8 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
           h1111201『息、白くないんだね』\\n\
           h1111205ええ。冷えたものが、冷えたまま出てゆくだけ。\\n\
           温める火が、私の中にはないの。\\n\\n[half]\
-          h1111210……あなたの息は、ずいぶん暖かそうね。\\1\\n\
-          \\1白い息が、急に生々しく見えた。\
+          h1111204あなたの息は、ずいぶん暖かそうね。\
+          h1111210\\1\\n白い息が、急に生々しく見えた。\
           "
         .to_string(),
         required_condition: Some(is_winter),
@@ -646,7 +620,7 @@ pub(crate) fn random_talks(talk_type: TalkType) -> Option<Vec<Talk>> {
         text: "\
           h1111106\\1日が暮れて、手元が暗くなってきた。\\n\
           かまわず描き続けていると、\\n\
-          h1111205\\0——まだ描くのでしょう？\\n\\n[half]\
+          h1111205まだ描くのでしょう？\\n\\n[half]\
           h1000000\\1燭台がひとつ、テーブルに増えた。\\n\
           h1111210暗がりで描いては、目を悪くするわ。\\n\\n[half]\
           \\1『蝋燭、もったいなくない？』\\n\
