@@ -4,7 +4,7 @@ use crate::system::variables::{night_table, update_night_table, NightTable, PotS
 use crate::system::windows::get_local_time;
 use std::collections::HashMap;
 
-use crate::system::variables::{get_read, GHOST_UP_TIME, GUEST_ROOM_NIGHT_TABLE};
+use crate::system::variables::GUEST_ROOM_NIGHT_TABLE;
 
 use crate::events::talk::{Genre, Talk, TalkType};
 

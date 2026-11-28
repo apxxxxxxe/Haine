@@ -552,7 +552,7 @@ pub(crate) const QUESTIONS: [Question; 28] = [
 
 pub(crate) fn on_talk(_req: &Request) -> Result<Response, ShioriError> {
   let mut questions = QUESTIONS.to_vec();
-  questions.sort_by(|a, b| a.0.cmp(&b.0));
+  questions.sort_by_key(|a| a.0);
 
   let mut m = "\\_q\\b[2]".to_string();
   for q in questions.iter_mut() {

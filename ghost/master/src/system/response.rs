@@ -564,7 +564,7 @@ const ROOM_SURFACE_GUEST: u32 = 10001000;
 
 pub(crate) fn render_current_room_item() -> String {
   let current_room = get_read(&TALKING_PLACE);
-  render_room_item(&*current_room)
+  render_room_item(&current_room)
 }
 pub(crate) fn render_room_item(room: &TalkingPlace) -> String {
   match *room {

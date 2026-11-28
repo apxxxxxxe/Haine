@@ -170,7 +170,7 @@ fn first_random_talk_response(text: String, i: usize, text_count: usize) -> Resu
     format!(
       "{}\\1\\c{}",
       text.clone(),
-      &achievements_messages.join("\\n")
+      achievements_messages.join("\\n")
     )
   } else {
     text.clone()
