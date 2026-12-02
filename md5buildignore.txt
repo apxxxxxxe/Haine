@@ -43,6 +43,8 @@ rustfmt.toml
 clippy.toml
 clippy.toml
 build.*
+flake.nix
+flake.lock
 vars.json
 vars.json.bak
 
