@@ -11,6 +11,7 @@ sakura.name,ハイネ
 kero.name,あなた
 
 homeurl,https://raw.githubusercontent.com/apxxxxxxe/Haine/main/
+metainfo,https://raw.githubusercontent.com/apxxxxxxe/Haine/main/.ukagaka/
 
 balloon,霧の郊外にて
 

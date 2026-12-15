@@ -1,0 +1,11 @@
+//meta info
+type,ghost
+name,Crave The Grave
+uuid,5ZIKah/wIxE4Zn87EPNZBA==
+sakura.name,ハイネ
+kero.name,あなた
+craftman,HinoTsumi
+craftmanurl,https://apxxxxxxe.dev
+homeurl,https://raw.githubusercontent.com/apxxxxxxe/Haine/main/
+languages,Japanese
+tags,all-ages,original,female,slice-of-life,dressup,不穏
