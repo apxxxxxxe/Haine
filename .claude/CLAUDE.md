@@ -49,7 +49,6 @@ The build system requires:
 - Uses 2-space indentation (configured in `rustfmt.toml`)
 - Clippy type complexity threshold set to 1000
 - Extensive use of macros for error handling and regex patterns
-- Async/await patterns with Tokio runtime
 
 ## パワーバランス設計
 

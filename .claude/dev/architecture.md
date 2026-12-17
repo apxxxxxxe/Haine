@@ -36,8 +36,6 @@ The build script performs multiple tasks:
 5. Sends SSTP notifications to running Ghost instances
 
 ## Key Features
-- Morphological analysis with MeCab (vibrato)
-- Audio playback with rodio
 - SSTP communication for Ghost interaction
 - Surface animation system with collision detection
 - Logging system with file output
