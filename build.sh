@@ -36,21 +36,6 @@ export XWIN_SDK_VERSION="${XWIN_SDK_VERSION:-10.0.22621}"
 # 他プロジェクトのcargo-xwinキャッシュ(x86なし)と混ざらないように分ける
 export XWIN_CACHE_DIR="$cache/xwin"
 
-# zstd 1.5.6のcpu.hはclang-clだと32bitでも64bit用アセンブリを使うため、
-# clangのVFSオーバーレイでMSVC用の__cpuid経路に差し替える
-zstd_manifest="$(cargo metadata --locked --format-version 1 |
-  jq -r '[.packages[] | select(.name == "zstd-sys")][0].manifest_path')"
-header="$(dirname "$zstd_manifest")/zstd/lib/common/cpu.h"
-if grep -q 'pushq' "$header" && grep -qx '#if !defined(__clang__)' "$header"; then
-  sed 's/^#if !defined(__clang__)$/#if 1/' "$header" > "$cache/cpu.h"
-  jq -n --arg name "$header" --arg ext "$cache/cpu.h" \
-    '{version: 0, roots: [{type: "file", name: $name, "external-contents": $ext}]}' \
-    > "$cache/vfs.yaml"
-  export CL="-Xclang -ivfsoverlay -Xclang \"$cache/vfs.yaml\"${CL:+ $CL}"
-else
-  echo "warning: zstd-sysのcpu.hが想定と異なるため、差し替えを行いません" >&2
-fi
-
 cargo xwin build --release --locked --lib "$@"
 
 dll="$root/ghost/master/target/i686-pc-windows-msvc/release/haine.dll"

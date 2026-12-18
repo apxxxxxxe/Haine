@@ -29,7 +29,6 @@
             pkgs.llvmPackages.clang-unwrapped
             pkgs.llvmPackages.lld
             pkgs.llvmPackages.llvm
-            pkgs.jq
           ];
 
           HAINE_BUILD_SHELL = "1";
